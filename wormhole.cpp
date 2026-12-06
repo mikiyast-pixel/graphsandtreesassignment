@@ -80,7 +80,7 @@ int main(){
         }
     }
 
-    long long a = 1;
+    long long a = 0;
     long long b = big;
     long long ans = -1;
 

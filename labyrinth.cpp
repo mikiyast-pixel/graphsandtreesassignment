@@ -1,13 +1,16 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void solve(vector<string> &grid){
-    int n = grid.size();
-    int m = grid[0].size();
-    pair<int,int> start;
-    pair<int,int> end;
-    for(int i = 0; i < n; i++){
-        for(int j = 0; j < m; j++){
+int n;
+int m;
+vector<string> grid;
+
+void solve(){
+    pair<int, int> start;
+    pair<int, int> end;
+
+    for(int i = 0 ; i < n;i++){
+        for(int j = 0 ; j < m;j++){
             if(grid[i][j] == 'A'){
                 start = {i, j};
             }
@@ -17,11 +20,11 @@ void solve(vector<string> &grid){
         }
     }
 
-    char hash = '#';
     vector<vector<bool>> visited(n, vector<bool>(m, false));
     vector<vector<char>> parent(n, vector<char>(m, ' '));
-    queue<pair<int,int>> q;
-    q.push(start);
+    vector<pair<int, int>> q = {};
+
+    q.push_back(start);
     visited[start.first][start.second] = true;
 
     int dr[4] = {1, -1, 0, 0};
@@ -29,41 +32,41 @@ void solve(vector<string> &grid){
     char dir[4] = {'D', 'U', 'R', 'L'};
     bool found = false;
 
-    while(!q.empty()){
-        pair<int,int> curr = q.front();
-        q.pop();
-        int r = curr.first;
-        int c = curr.second;
+    int idx = 0;
+    while(idx < q.size()){
+        int r = q[idx].first;
+        int c = q[idx].second;
+        idx++;
 
-        if(r == end.first && c == end.second){
+        if((r == end.first) && (c == end.second)){
             found = true;
             break;
         }
 
-        for(int d = 0; d < 4; d++){
+        for(int d = 0 ; d < 4;d++){
             int nr = r + dr[d];
             int nc = c + dc[d];
-            if(nr < 0 || nr >= n || nc < 0 || nc >= m){
+            if((nr < 0) || (nr >= n) || (nc < 0) || (nc >= m)){
                 continue;
             }
-            if(grid[nr][nc] == hash || visited[nr][nc]){
+            if((grid[nr][nc] == '#') || (visited[nr][nc] == true)){
                 continue;
             }
             visited[nr][nc] = true;
             parent[nr][nc] = dir[d];
-            q.push({nr, nc});
+            q.push_back({nr, nc});
         }
     }
 
-    if(!found){
-        cout << "NO" << "\n";
+    if(found == false){
+        cout<<"NO"<<"\n";
         return;
     }
 
     string path = "";
     int r = end.first;
     int c = end.second;
-    while(r != start.first || c != start.second){
+    while((r != start.first) || (c != start.second)){
         char step = parent[r][c];
         path.push_back(step);
         if(step == 'D'){
@@ -81,21 +84,22 @@ void solve(vector<string> &grid){
     }
 
     reverse(path.begin(), path.end());
-    cout << "YES" << "\n";
-    cout << path.size() << "\n";
-    cout << path << "\n";
+    int si = path.size();
+    cout<<"YES"<<"\n";
+    cout<<si<<"\n";
+    cout<<path<<"\n";
 }
 
 int main(){
-    int n;
-    int m;
-    vector<string> grid;
-    string row;
-    cin >> n >> m;
-    for(int i = 0 ; i < n ; i++){
-        cin >> row;
-        grid.push_back(row);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    cin>>n>>m;
+    grid.resize(n);
+    for(int i = 0 ; i < n;i++){
+        cin>>grid[i];
     }
-    solve(grid);
+
+    solve();
     return 0;
 }
